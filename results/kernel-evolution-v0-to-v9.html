@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kernel experiments · TB373FU</title>
+<style>
+*{box-sizing:border-box}body{background:#0a1120;color:#f5f7ff;font:17px/1.5 system-ui;margin:0;color-scheme:dark}
+main{width:min(100% - 36px,950px);margin:6vw auto}small{font:600 14px monospace;letter-spacing:.1em;color:#54f3c1}
+h1{font-size:clamp(32px,5vw,56px);line-height:1.1;letter-spacing:-.04em;margin:.5em 0}
+p,label{color:#bfccde}p{max-width:75ch}form{display:flex;flex-wrap:wrap;gap:14px;margin:30px 0}
+label{flex:1;font-size:14px}select{display:block;width:100%;min-width:140px;padding:10px;background:#182337;color:white;border:1px solid #53667e;border-radius:6px;font:16px system-ui;margin-top:6px}
+h2{font-size:24px;margin-bottom:0}section{border-top:1px solid #39465b}
+article{padding:12px 0;font-variant-numeric:tabular-nums}header{display:flex;justify-content:space-between;gap:8px}
+strong{color:var(--ink);text-align:right}aside{font-size:14px;color:#bdc8de;margin-top:6px}
+.track{background:#1c2b40;height:15px;margin-top:7px;border-radius:3px}.bar{height:100%;background:var(--ink);border-radius:3px}
+</style>
+<main>
+<small>/// &nbsp;LENOVO IDEA TAB PRO &nbsp; / &nbsp; TB373FU</small>
+<h1>Kernel experiments</h1><p>One evaluation per entry. Compare within each group. Early and later tests use different harnesses. Native GPU figures are separate from Chrome.</p>
+<form>
+<label>Group<select id="group"></select></label>
+<label>Metric<select id="metric"></select></label>
+<label id="which">Statistic<select id="stat"><option>Median</option><option>Run 1</option><option>Run 2</option><option>Run 3</option></select></label>
+</form>
+<section aria-live="polite"><h2 id="heading"></h2><p id="direction"></p><div id="rows"></div></section>
+<noscript>Open the included Markdown tables to read these results without JavaScript.</noscript>
+</main>
+<script>
+const groups = {"Early builds": [["First touch", "ns", "↓", ["baseline-10", "step1-turbo", "step2-bore-lto", "v2-fulllto-battery", "v2-settled", "v3-prjc-bmq"], [[1841.1], [1381.6], [1362.9], [1279.7], [1383.2], [2321.7]]], ["Fork", "µs", "↓", ["baseline-10", "step1-turbo", "step2-bore-lto", "v2-fulllto-battery", "v2-settled", "v3-prjc-bmq"], [[4484.2], [3737.2], [3696.6], [3651.1], [2683.3], [5826.6]]], ["Pipe", "µs", "↓", ["baseline-10", "step1-turbo", "step2-bore-lto", "v2-fulllto-battery", "v2-settled", "v3-prjc-bmq"], [[52.82], [48.35], [41.34], [20.63], [12.11], [61.47]]], ["Timer p99", "µs", "↓", ["baseline-10", "step1-turbo", "step2-bore-lto", "v2-fulllto-battery", "v2-settled", "v3-prjc-bmq"], [[1945.4], [878.7], [109.3], [1792.1], [266.5], [3235.6]]]], "v4 kernel tick and preemption": [["Timer p99", "µs", "↓", ["300 Hz · full", "1000 Hz · full", "250 Hz · lazy"], [[904.9], [1277.5], [2342.0]]], ["Pipe round trip", "µs", "↓", ["300 Hz · full", "1000 Hz · full", "250 Hz · lazy"], [[52.32], [43.64], [43.25]]], ["Heavy GPU", "FPS", "↑", ["300 Hz · full", "1000 Hz · full", "250 Hz · lazy"], [[160.7], [148.7], [160.6]]], ["Paced GPU p99", "ms", "↓", ["300 Hz · full", "1000 Hz · full", "250 Hz · lazy"], [[5.3], [5.47], [5.39]]]], "Later builds": [["Memory copy", "MiB/s", "↑", ["v2", "v4 HZ300", "v5 bpfland", "v6 gov2", "v7", "v8", "v8 THP", "v9 BORE", "v9.1"], [[9244.9], [8745.2], [11082.8], [16963.7], [17350.2], [17309.9], [17481.4], [17247.2], [17218.7]]], ["First touch", "ns", "↓", ["v2", "v4 HZ300", "v5 bpfland", "v6 gov2", "v7", "v8", "v8 THP", "v9 BORE", "v9.1"], [[1015.9], [941.8], [337.5], [181.3], [217.3], [214.8], [121.7], [121.2], [123.1]]], ["Pipe", "µs", "↓", ["v2", "v4 HZ300", "v5 bpfland", "v6 gov2", "v7", "v8", "v8 THP", "v9 BORE", "v9.1"], [[56.01], [52.32], [6.79], [7.66], [8.76], [7.27], [6.9], [23.37], [6.88]]], ["Timer p99", "µs", "↓", ["v2", "v4 HZ300", "v5 bpfland", "v6 gov2", "v7", "v8", "v8 THP", "v9 BORE", "v9.1"], [[1391.2], [904.9], [2175.2], [1728.4], [1689.1], [3315.4], [3289.4], [354.1], [1734.0]]]], "Schedulers": [["Timer p99", "µs", "↓", ["sched-bpfland-def", "sched-bpfland-tuned", "sched-flash-def", "sched-lavd-autopilot", "sched-lavd-perf"], [[90.4], [624.2], [1689.2], [5029.5], [6162.6]]], ["Pipe", "µs", "↓", ["sched-bpfland-def", "sched-bpfland-tuned", "sched-flash-def", "sched-lavd-autopilot", "sched-lavd-perf"], [[11.73], [7.45], [20.36], [14.96], [26.64]]], ["Futex", "µs", "↓", ["sched-bpfland-def", "sched-bpfland-tuned", "sched-flash-def", "sched-lavd-autopilot", "sched-lavd-perf"], [[8.49], [9.08], [15.06], [21.43], [38.48]]]], "Native GPU": [["Heavy", "FPS", "↑", ["v2", "v4 HZ300", "v5 bpfland", "v6 gov2", "v7", "v8", "v8 THP", "v9 BORE", "v9.1"], [[150.3], [160.7], [184.1], [160.5], [166.5], [164.1], [155.8], [154.4], [170.5]]], ["1% low", "FPS", "↑", ["v2", "v4 HZ300", "v5 bpfland", "v6 gov2", "v7", "v8", "v8 THP", "v9 BORE", "v9.1"], [[109.9], [137.7], [160.9], [125.1], [138.0], [137.4], [128.1], [129.0], [147.2]]], ["Paced p99", "ms", "↓", ["v2", "v4 HZ300", "v5 bpfland", "v6 gov2", "v7", "v8", "v8 THP", "v9 BORE", "v9.1"], [[8.39], [5.3], [5.58], [5.67], [6.24], [5.83], [5.48], [6.41], [5.69]]]]};
+const byId = id => document.getElementById(id);
+const group = byId('group'), metric = byId('metric'), stat = byId('stat');
+const fmt = value => value.toLocaleString('en-US',{maximumFractionDigits:2});
+function draw(){
+  const [title,unit,dir,names,runs] = groups[group.value][metric.selectedIndex];
+  const single = runs[0].length === 1;
+  byId('which').hidden = single;
+  byId('heading').textContent = title + ' · ' + unit;
+  byId('direction').textContent = (dir==='↑'?'Higher':'Lower')+' is better. Scale from 0 to '+fmt(Math.max(...runs.flat()))+' '+unit+'.';
+  const rows = byId('rows');
+  rows.replaceChildren();
+  const max = Math.max(...runs.flat()) || 1;
+  names.forEach((name,i)=>{
+    const values = runs[i], value = single ? values[0] : stat.selectedIndex ? values[stat.selectedIndex-1] : [...values].sort((a,b)=>a-b)[1];
+    const row = document.createElement('article');
+    row.style.setProperty('--ink',single?'#c2a4ff':({'Arch profile':'#98b7ff','Debian profile':'#c2a4ff','Linux v0':'#98b7ff','Android 16':'#ffbd70','Hypernova':'#54f3c1'})[name]);
+    row.innerHTML='<header><span></span><strong></strong></header><div class="track"><div class="bar"></div></div><aside></aside>';
+    row.querySelector('span').textContent=name;
+    row.querySelector('strong').textContent=fmt(value)+' '+unit;
+    row.querySelector('.bar').style.width=(100*value/max)+'%';
+    if(!single) row.querySelector('aside').textContent=values.map((v,j)=>'R'+(j+1)+' '+fmt(v)).join('   ·   ');
+    rows.append(row);
+  });
+}
+function populate(){
+  metric.replaceChildren(...groups[group.value].map(([name])=>new Option(name)));
+  metric.selectedIndex = group.value==='Timer' ? 2 : 0;
+  draw();
+}
+group.append(...Object.keys(groups).map(name=>new Option(name)));
+group.onchange=populate;
+metric.onchange=stat.onchange=draw;
+populate();
+</script>
+</html>

@@ -1,0 +1,176 @@
+{
+  "label": "omarchy-hypernova",
+  "uname": "Linux 7.2.12-tb375fc #7 SMP PREEMPT_DYNAMIC Fri Dec 11 04:24:01 UTC 2026 aarch64",
+  "io_dir": "/var/tmp",
+  "governor_cpu0": "schedutil",
+  "governor_cpu7": "schedutil",
+  "battery_capacity": "",
+  "battery_status": "",
+  "runs_count": 3,
+  "runs": [
+    {
+      "run": 1,
+      "getpid_ns": 114.02,
+      "pf_default_ns": 113.05,
+      "pf_nohuge_ns": 779.32,
+      "pipe_ipc_us": 7.66,
+      "futex_us": 7.48,
+      "fork_exit_us": 107.42,
+      "memcpy_mbs": 17349.82,
+      "timer_120hz_p50_us": 232.46,
+      "timer_120hz_p95_us": 468.11,
+      "timer_120hz_p99_us": 595.73,
+      "timer_120hz_max_us": 765.38,
+      "timer_120hz_drops_1ms": 0,
+      "odirect": true,
+      "seq_read_mbs": 1459.1,
+      "seq_write_mbs": 1447.32,
+      "rand4k_read_1t_iops": 13114.9,
+      "rand4k_read_8t_iops": 96031.1,
+      "rand4k_write_qd1_iops": 1332.6,
+      "rand4k_write_8t_iops": 6207.8,
+      "temp_start_c": 64.2,
+      "temp_end_c": 60.0
+    },
+    {
+      "run": 2,
+      "getpid_ns": 113.11,
+      "pf_default_ns": 114.29,
+      "pf_nohuge_ns": 720.81,
+      "pipe_ipc_us": 9.92,
+      "futex_us": 12.03,
+      "fork_exit_us": 264.5,
+      "memcpy_mbs": 17623.66,
+      "timer_120hz_p50_us": 90.93,
+      "timer_120hz_p95_us": 554.19,
+      "timer_120hz_p99_us": 626.13,
+      "timer_120hz_max_us": 740.44,
+      "timer_120hz_drops_1ms": 0,
+      "odirect": true,
+      "seq_read_mbs": 1794.92,
+      "seq_write_mbs": 1621.96,
+      "rand4k_read_1t_iops": 14502.6,
+      "rand4k_read_8t_iops": 93884.4,
+      "rand4k_write_qd1_iops": 1282.2,
+      "rand4k_write_8t_iops": 6388.5,
+      "temp_start_c": 50.0,
+      "temp_end_c": 59.7
+    },
+    {
+      "run": 3,
+      "getpid_ns": 153.05,
+      "pf_default_ns": 213.91,
+      "pf_nohuge_ns": 714.41,
+      "pipe_ipc_us": 10.64,
+      "futex_us": 12.9,
+      "fork_exit_us": 460.7,
+      "memcpy_mbs": 17211.33,
+      "timer_120hz_p50_us": 72.65,
+      "timer_120hz_p95_us": 263.24,
+      "timer_120hz_p99_us": 656.84,
+      "timer_120hz_max_us": 787.03,
+      "timer_120hz_drops_1ms": 0,
+      "odirect": true,
+      "seq_read_mbs": 1515.6,
+      "seq_write_mbs": 1719.74,
+      "rand4k_read_1t_iops": 15421.9,
+      "rand4k_read_8t_iops": 89115.3,
+      "rand4k_write_qd1_iops": 1312.8,
+      "rand4k_write_8t_iops": 5701.5,
+      "temp_start_c": 51.2,
+      "temp_end_c": 63.3
+    }
+  ],
+  "summary": {
+    "getpid_ns": {
+      "min": 113.11,
+      "median": 114.02,
+      "max": 153.05,
+      "mean": 126.73
+    },
+    "pf_default_ns": {
+      "min": 113.05,
+      "median": 114.29,
+      "max": 213.91,
+      "mean": 147.08
+    },
+    "pf_nohuge_ns": {
+      "min": 714.41,
+      "median": 720.81,
+      "max": 779.32,
+      "mean": 738.18
+    },
+    "pipe_ipc_us": {
+      "min": 7.66,
+      "median": 9.92,
+      "max": 10.64,
+      "mean": 9.41
+    },
+    "futex_us": {
+      "min": 7.48,
+      "median": 12.03,
+      "max": 12.9,
+      "mean": 10.8
+    },
+    "fork_exit_us": {
+      "min": 107.42,
+      "median": 264.5,
+      "max": 460.7,
+      "mean": 277.54
+    },
+    "memcpy_mbs": {
+      "min": 17211.33,
+      "median": 17349.82,
+      "max": 17623.66,
+      "mean": 17394.94
+    },
+    "timer_120hz_p99_us": {
+      "min": 595.73,
+      "median": 626.13,
+      "max": 656.84,
+      "mean": 626.23
+    },
+    "timer_120hz_max_us": {
+      "min": 740.44,
+      "median": 765.38,
+      "max": 787.03,
+      "mean": 764.29
+    },
+    "seq_read_mbs": {
+      "min": 1459.1,
+      "median": 1515.6,
+      "max": 1794.92,
+      "mean": 1589.87
+    },
+    "seq_write_mbs": {
+      "min": 1447.32,
+      "median": 1621.96,
+      "max": 1719.74,
+      "mean": 1596.34
+    },
+    "rand4k_read_1t_iops": {
+      "min": 13114.9,
+      "median": 14502.64,
+      "max": 15421.88,
+      "mean": 14346.47
+    },
+    "rand4k_read_8t_iops": {
+      "min": 89115.32,
+      "median": 93884.4,
+      "max": 96031.1,
+      "mean": 93010.27
+    },
+    "rand4k_write_qd1_iops": {
+      "min": 1282.21,
+      "median": 1312.82,
+      "max": 1332.56,
+      "mean": 1309.2
+    },
+    "rand4k_write_8t_iops": {
+      "min": 5701.53,
+      "median": 6207.75,
+      "max": 6388.48,
+      "mean": 6099.25
+    }
+  }
+}

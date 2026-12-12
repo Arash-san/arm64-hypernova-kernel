@@ -1,0 +1,119 @@
+[
+  {
+    "build": "300 Hz · full",
+    "source": "eval-v2-v4-o3-bore-hz300.json",
+    "gpu_source": "gpu-v4-o3-bore-hz300.json",
+    "sched_bore": "1",
+    "frame_120hz_2xload": {
+      "p50_us": 54.8,
+      "p95_us": 55.8,
+      "p99_us": 904.9,
+      "max_us": 4347.7,
+      "drops_gt1ms": 2,
+      "drops_gt2ms": 1
+    },
+    "c_pipe_ipc_us": 52.32,
+    "memcpy_bw_mb_s": 8745.2,
+    "power": {
+      "soc_temp_c": 39.1,
+      "batt_status": "Discharging"
+    },
+    "renderer": "Mali-G615 MC6 (Panfrost)",
+    "heavy_1920x1200": {
+      "fps": 160.7,
+      "low_1pct_fps": 137.7,
+      "p50_ms": 6.28,
+      "p95_ms": 6.89,
+      "p99_ms": 7.26,
+      "max_ms": 7.32,
+      "peak_gpu_mhz": 1400
+    },
+    "paced_120hz_loaded": {
+      "p50_ms": 3.83,
+      "p95_ms": 5.2,
+      "p99_ms": 5.3,
+      "max_ms": 5.39,
+      "missed_120hz": 0,
+      "missed_144hz": 0,
+      "avg_gpu_mhz": 688
+    }
+  },
+  {
+    "build": "1000 Hz · full",
+    "source": "eval-v2-v4-o3-bore-hz1000.json",
+    "gpu_source": "gpu-v4-o3-bore-hz1000.json",
+    "sched_bore": "1",
+    "frame_120hz_2xload": {
+      "p50_us": 54.1,
+      "p95_us": 54.7,
+      "p99_us": 1277.5,
+      "max_us": 2728.9,
+      "drops_gt1ms": 4,
+      "drops_gt2ms": 1
+    },
+    "c_pipe_ipc_us": 43.64,
+    "memcpy_bw_mb_s": 8537.4,
+    "power": {
+      "soc_temp_c": 39.9,
+      "batt_status": "Discharging"
+    },
+    "renderer": "Mali-G615 MC6 (Panfrost)",
+    "heavy_1920x1200": {
+      "fps": 148.7,
+      "low_1pct_fps": 122.3,
+      "p50_ms": 6.64,
+      "p95_ms": 7.81,
+      "p99_ms": 8.18,
+      "max_ms": 8.69,
+      "peak_gpu_mhz": 1400
+    },
+    "paced_120hz_loaded": {
+      "p50_ms": 4.7,
+      "p95_ms": 5.19,
+      "p99_ms": 5.47,
+      "max_ms": 5.9,
+      "missed_120hz": 0,
+      "missed_144hz": 0,
+      "avg_gpu_mhz": 453
+    }
+  },
+  {
+    "build": "250 Hz · lazy",
+    "source": "eval-v2-v4-o3-lazy-hz250.json",
+    "gpu_source": "gpu-v4-o3-lazy-hz250.json",
+    "sched_bore": "1",
+    "frame_120hz_2xload": {
+      "p50_us": 54.1,
+      "p95_us": 59.5,
+      "p99_us": 2342.0,
+      "max_us": 2891.2,
+      "drops_gt1ms": 4,
+      "drops_gt2ms": 3
+    },
+    "c_pipe_ipc_us": 43.25,
+    "memcpy_bw_mb_s": 8636.2,
+    "power": {
+      "soc_temp_c": 40.3,
+      "batt_status": "Discharging"
+    },
+    "renderer": "Mali-G615 MC6 (Panfrost)",
+    "heavy_1920x1200": {
+      "fps": 160.6,
+      "low_1pct_fps": 124.6,
+      "p50_ms": 6.25,
+      "p95_ms": 6.67,
+      "p99_ms": 8.02,
+      "max_ms": 13.06,
+      "peak_gpu_mhz": 1400
+    },
+    "paced_120hz_loaded": {
+      "p50_ms": 3.98,
+      "p95_ms": 5.19,
+      "p99_ms": 5.39,
+      "max_ms": 5.51,
+      "missed_120hz": 0,
+      "missed_144hz": 0,
+      "avg_gpu_mhz": 720
+    }
+  }
+]

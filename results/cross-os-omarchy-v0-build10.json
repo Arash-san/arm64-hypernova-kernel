@@ -1,0 +1,32 @@
+{
+  "label": "omarchy-v0-build10",
+  "uname": "Linux 7.2.12-tb375fc #10 SMP PREEMPT Mon Dec  7 08:15:47 UTC 2026 aarch64",
+  "io_dir": "/var/tmp",
+  "governor_cpu0": "schedutil",
+  "governor_cpu7": "schedutil",
+  "battery_capacity": "",
+  "battery_status": "",
+  "runs_count": 3,
+  "runs": [
+    {"run": 1, "getpid_ns": 176.21, "pf_default_ns": 910.36, "pf_nohuge_ns": 908.00, "pipe_ipc_us": 19.51, "futex_us": 18.74, "fork_exit_us": 324.60, "memcpy_mbs": 5283.97, "timer_120hz_p50_us": 73.57, "timer_120hz_p95_us": 2756.11, "timer_120hz_p99_us": 6831.41, "timer_120hz_max_us": 14446.75, "timer_120hz_drops_1ms": 31, "odirect": true, "seq_read_mbs": 623.90, "seq_write_mbs": 803.74, "rand4k_read_1t_iops": 5163.2, "rand4k_read_8t_iops": 35656.6, "rand4k_write_qd1_iops": 316.0, "rand4k_write_8t_iops": 1751.7, "temp_start_c": 53.7, "temp_end_c": 70.6},
+    {"run": 2, "getpid_ns": 187.66, "pf_default_ns": 957.53, "pf_nohuge_ns": 952.23, "pipe_ipc_us": 32.08, "futex_us": 29.88, "fork_exit_us": 1467.27, "memcpy_mbs": 7132.20, "timer_120hz_p50_us": 99.58, "timer_120hz_p95_us": 396.28, "timer_120hz_p99_us": 632.07, "timer_120hz_max_us": 2737.23, "timer_120hz_drops_1ms": 1, "odirect": true, "seq_read_mbs": 1299.65, "seq_write_mbs": 1126.75, "rand4k_read_1t_iops": 13397.4, "rand4k_read_8t_iops": 85804.0, "rand4k_write_qd1_iops": 486.6, "rand4k_write_8t_iops": 990.1, "temp_start_c": 55.5, "temp_end_c": 88.6},
+    {"run": 3, "getpid_ns": 229.10, "pf_default_ns": 1136.25, "pf_nohuge_ns": 1092.01, "pipe_ipc_us": 8.28, "futex_us": 10.64, "fork_exit_us": 1889.27, "memcpy_mbs": 6091.78, "timer_120hz_p50_us": 53.66, "timer_120hz_p95_us": 1041.66, "timer_120hz_p99_us": 7314.53, "timer_120hz_max_us": 10762.55, "timer_120hz_drops_1ms": 13, "odirect": true, "seq_read_mbs": 613.71, "seq_write_mbs": 505.40, "rand4k_read_1t_iops": 5252.5, "rand4k_read_8t_iops": 28001.5, "rand4k_write_qd1_iops": 313.7, "rand4k_write_8t_iops": 1092.1, "temp_start_c": 89.2, "temp_end_c": 87.7}
+  ],
+  "summary": {
+    "getpid_ns": {"min": 176.21, "median": 187.66, "max": 229.10, "mean": 197.66},
+    "pf_default_ns": {"min": 910.36, "median": 957.53, "max": 1136.25, "mean": 1001.38},
+    "pf_nohuge_ns": {"min": 908.00, "median": 952.23, "max": 1092.01, "mean": 984.08},
+    "pipe_ipc_us": {"min": 8.28, "median": 19.51, "max": 32.08, "mean": 19.96},
+    "futex_us": {"min": 10.64, "median": 18.74, "max": 29.88, "mean": 19.75},
+    "fork_exit_us": {"min": 324.60, "median": 1467.27, "max": 1889.27, "mean": 1227.05},
+    "memcpy_mbs": {"min": 5283.97, "median": 6091.78, "max": 7132.20, "mean": 6169.32},
+    "timer_120hz_p99_us": {"min": 632.07, "median": 6831.41, "max": 7314.53, "mean": 4926.00},
+    "timer_120hz_max_us": {"min": 2737.23, "median": 10762.55, "max": 14446.75, "mean": 9315.51},
+    "seq_read_mbs": {"min": 613.71, "median": 623.90, "max": 1299.65, "mean": 845.75},
+    "seq_write_mbs": {"min": 505.40, "median": 803.74, "max": 1126.75, "mean": 811.96},
+    "rand4k_read_1t_iops": {"min": 5163.17, "median": 5252.50, "max": 13397.39, "mean": 7937.69},
+    "rand4k_read_8t_iops": {"min": 28001.53, "median": 35656.62, "max": 85804.00, "mean": 49820.72},
+    "rand4k_write_qd1_iops": {"min": 313.73, "median": 316.05, "max": 486.65, "mean": 372.14},
+    "rand4k_write_8t_iops": {"min": 990.13, "median": 1092.13, "max": 1751.70, "mean": 1277.99}
+  }
+}

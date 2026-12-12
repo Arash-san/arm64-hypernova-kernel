@@ -1,5 +1,5 @@
 /*
- * cross_os_bench.c — Apples-to-apples static ARM64 C benchmark suite
+ * cross_os_bench.c — Static ARM64 C benchmark suite
  * Runs identically on Omarchy Linux (slot b) and Stock Android (/data/local/tmp, slot a).
  *
  * Build (static ARM64 ELF, zero shared-lib dependencies):
@@ -317,7 +317,8 @@ static void *io_rand4k_worker(void *arg) {
 }
 
 struct storage_res {
-    bool used_odirect;
+    bool used_odirect, sync_ok, complete;
+    size_t written_bytes, read_bytes;
     double seq_write_mbs;
     double seq_read_mbs;
     double rand4k_read_1t_iops;
@@ -329,7 +330,8 @@ struct storage_res {
 static struct storage_res bench_storage(const char *dir) {
     struct storage_res res = {0};
     char fpath[512];
-    snprintf(fpath, sizeof(fpath), "%s/cross_os_bench_%d.bin", dir, (int)getpid());
+    int length = snprintf(fpath, sizeof(fpath), "%s/cross_os_bench_%d.bin", dir, (int)getpid());
+    if (length < 0 || (size_t)length >= sizeof(fpath)) return res;
 
     const size_t chunk = 1024 * 1024; /* 1 MB */
     const size_t total_mb = 512;
@@ -343,10 +345,10 @@ static struct storage_res bench_storage(const char *dir) {
     uint64_t *buf64 = (uint64_t *)buf;
     for (size_t i = 0; i < chunk / 8; i++) buf64[i] = xorshift64(&rng);
 
-    int flags = O_CREAT | O_TRUNC | O_RDWR | O_DIRECT;
+    int flags = O_CREAT | O_EXCL | O_RDWR | O_DIRECT;
     int fd = open(fpath, flags, 0600);
     if (fd < 0) {
-        flags = O_CREAT | O_TRUNC | O_RDWR;
+        flags = O_CREAT | O_EXCL | O_RDWR;
         fd = open(fpath, flags, 0600);
         res.used_odirect = false;
     } else {
@@ -370,9 +372,12 @@ static struct storage_res bench_storage(const char *dir) {
     for (size_t i = 0; i < total_mb; i++) {
         buf64[0] = xorshift64(&rng);
         buf64[chunk / 8 - 1] = xorshift64(&rng);
-        if (write(fd, buf, chunk) != (ssize_t)chunk) break;
+        ssize_t n = write(fd, buf, chunk);
+        if (n > 0) res.written_bytes += (size_t)n;
+        if (n != (ssize_t)chunk) goto invalid;
     }
-    fdatasync(fd);
+    res.sync_ok = fdatasync(fd) == 0;
+    if (!res.sync_ok) goto invalid;
     uint64_t t1 = now_ns();
     res.seq_write_mbs = (double)total_mb / ((double)(t1 - t0) / 1e9);
 
@@ -380,10 +385,12 @@ static struct storage_res bench_storage(const char *dir) {
     posix_fadvise(fd, 0, 0, POSIX_FADV_DONTNEED);
 
     /* Sequential Read 512MB */
-    lseek(fd, 0, SEEK_SET);
+    if (lseek(fd, 0, SEEK_SET) != 0) goto invalid;
     t0 = now_ns();
     for (size_t i = 0; i < total_mb; i++) {
-        if (read(fd, buf, chunk) != (ssize_t)chunk) break;
+        ssize_t n = read(fd, buf, chunk);
+        if (n > 0) res.read_bytes += (size_t)n;
+        if (n != (ssize_t)chunk) goto invalid;
     }
     t1 = now_ns();
     res.seq_read_mbs = (double)total_mb / ((double)(t1 - t0) / 1e9);
@@ -393,6 +400,7 @@ static struct storage_res bench_storage(const char *dir) {
     t0 = now_ns();
     io_rand4k_worker(&w1);
     t1 = now_ns();
+    if (w1.done != w1.ops) goto invalid;
     res.rand4k_read_1t_iops = (double)w1.done / ((double)(t1 - t0) / 1e9);
 
     /* 4K Random Read 8T */
@@ -401,37 +409,53 @@ static struct storage_res bench_storage(const char *dir) {
     t0 = now_ns();
     for (int i = 0; i < 8; i++) {
         w8[i] = (struct io_worker_ctx){ .fd = fd, .max_blocks = max_blocks, .ops = 10000, .seed = 0x9e3779b97f4a7c15ULL * (i + 1), .is_write = false };
-        pthread_create(&th[i], NULL, io_rand4k_worker, &w8[i]);
+        if (pthread_create(&th[i], NULL, io_rand4k_worker, &w8[i]) != 0) {
+            for (int j = 0; j < i; j++) pthread_join(th[j], NULL);
+            goto invalid;
+        }
     }
     int tot = 0;
     for (int i = 0; i < 8; i++) { pthread_join(th[i], NULL); tot += w8[i].done; }
     t1 = now_ns();
+    if (tot != 8 * w8[0].ops) goto invalid;
     res.rand4k_read_8t_iops = (double)tot / ((double)(t1 - t0) / 1e9);
 
     close(fd);
 
     /* Reopen with O_DSYNC for durable 4K random writes */
     int wflags = O_RDWR | O_DSYNC | (res.used_odirect ? O_DIRECT : 0);
-    int wfd = open(fpath, wflags);
-    if (wfd >= 0) {
-        struct io_worker_ctx ww1 = { .fd = wfd, .max_blocks = max_blocks, .ops = 2000, .seed = 0xabcdef12345ULL, .is_write = true };
+    fd = open(fpath, wflags);
+    if (fd < 0) goto invalid;
+    {
+        struct io_worker_ctx ww1 = { .fd = fd, .max_blocks = max_blocks, .ops = 2000, .seed = 0xabcdef12345ULL, .is_write = true };
         t0 = now_ns();
         io_rand4k_worker(&ww1);
         t1 = now_ns();
+        if (ww1.done != ww1.ops) goto invalid;
         res.rand4k_write_qd1_iops = (double)ww1.done / ((double)(t1 - t0) / 1e9);
 
         t0 = now_ns();
         for (int i = 0; i < 8; i++) {
-            w8[i] = (struct io_worker_ctx){ .fd = wfd, .max_blocks = max_blocks, .ops = 1000, .seed = 0x517cc1b727220a95ULL * (i + 1), .is_write = true };
-            pthread_create(&th[i], NULL, io_rand4k_worker, &w8[i]);
+            w8[i] = (struct io_worker_ctx){ .fd = fd, .max_blocks = max_blocks, .ops = 1000, .seed = 0x517cc1b727220a95ULL * (i + 1), .is_write = true };
+            if (pthread_create(&th[i], NULL, io_rand4k_worker, &w8[i]) != 0) {
+                for (int j = 0; j < i; j++) pthread_join(th[j], NULL);
+                goto invalid;
+            }
         }
         tot = 0;
         for (int i = 0; i < 8; i++) { pthread_join(th[i], NULL); tot += w8[i].done; }
         t1 = now_ns();
+        if (tot != 8 * w8[0].ops) goto invalid;
         res.rand4k_write_8t_iops = (double)tot / ((double)(t1 - t0) / 1e9);
-        close(wfd);
+        close(fd);
     }
 
+    res.complete = true;
+    goto cleanup;
+invalid:
+    if (fd >= 0) close(fd);
+    res.seq_read_mbs = res.seq_write_mbs = 0;
+cleanup:
     unlink(fpath);
     free(buf);
     return res;
@@ -499,6 +523,11 @@ int main(int argc, char **argv) {
         rm[r].memcpy_mbs   = bench_memcpy_mbs();
         rm[r].timer        = bench_timer_120hz();
         rm[r].io           = bench_storage(io_dir);
+        if (!rm[r].io.complete) {
+            fprintf(stderr, "Rejected storage run %d: written=%zu read=%zu fdatasync_ok=%d\n",
+                    r + 1, rm[r].io.written_bytes, rm[r].io.read_bytes, rm[r].io.sync_ok);
+            return EXIT_FAILURE;
+        }
         rm[r].temp_end_c   = read_max_cpu_temp_c();
         fprintf(stderr,
                 "[run %d/%d] getpid=%.1fns pf=%.1fns(noTHP=%.1fns) ipc=%.2fus futex=%.2fus fork=%.1fus memcpy=%.0fMB/s "
@@ -531,6 +560,7 @@ int main(int argc, char **argv) {
                 "\"pipe_ipc_us\": %.2f, \"futex_us\": %.2f, \"fork_exit_us\": %.2f, \"memcpy_mbs\": %.2f, "
                 "\"timer_120hz_p50_us\": %.2f, \"timer_120hz_p95_us\": %.2f, \"timer_120hz_p99_us\": %.2f, "
                 "\"timer_120hz_max_us\": %.2f, \"timer_120hz_drops_1ms\": %d, "
+                "\"seq_written_bytes\": %zu, \"seq_read_bytes\": %zu, \"fdatasync_ok\": %s, "
                 "\"odirect\": %s, \"seq_read_mbs\": %.2f, \"seq_write_mbs\": %.2f, "
                 "\"rand4k_read_1t_iops\": %.1f, \"rand4k_read_8t_iops\": %.1f, "
                 "\"rand4k_write_qd1_iops\": %.1f, \"rand4k_write_8t_iops\": %.1f, "
@@ -539,6 +569,7 @@ int main(int argc, char **argv) {
                 rm[r].pipe_ipc_us, rm[r].futex_us, rm[r].fork_exit_us, rm[r].memcpy_mbs,
                 rm[r].timer.p50_us, rm[r].timer.p95_us, rm[r].timer.p99_us,
                 rm[r].timer.max_us, rm[r].timer.drops_1ms,
+                rm[r].io.written_bytes, rm[r].io.read_bytes, rm[r].io.sync_ok ? "true" : "false",
                 rm[r].io.used_odirect ? "true" : "false",
                 rm[r].io.seq_read_mbs, rm[r].io.seq_write_mbs,
                 rm[r].io.rand4k_read_1t_iops, rm[r].io.rand4k_read_8t_iops,

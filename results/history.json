@@ -1,0 +1,335 @@
+[
+  {
+    "source": "eval-v2-baseline-v2-dec10-fixed.json",
+    "c_syscall_getpid_ns": 145.9,
+    "c_pagefault_4k_ns": 1015.9,
+    "c_pipe_ipc_us": 56.01,
+    "c_futex_wake_us": 62.22,
+    "c_fork_exit_us": 566.9,
+    "memcpy_bw_mb_s": 9244.9,
+    "frame_120hz_2xload": {
+      "p50_us": 55.1,
+      "p95_us": 60.8,
+      "p99_us": 1391.2,
+      "max_us": 2408.6,
+      "drops_gt1ms": 4,
+      "drops_gt2ms": 1
+    },
+    "build": "v2",
+    "gpu_source": "gpu-baseline-v2-dec10.json",
+    "heavy_1920x1200": {
+      "fps": 150.3,
+      "low_1pct_fps": 109.9,
+      "p50_ms": 6.51,
+      "p95_ms": 7.82,
+      "p99_ms": 9.1,
+      "max_ms": 10.55,
+      "peak_gpu_mhz": 1400
+    },
+    "paced_120hz_loaded": {
+      "p50_ms": 4.28,
+      "p95_ms": 7.33,
+      "p99_ms": 8.39,
+      "max_ms": 12.15,
+      "missed_120hz": 3,
+      "missed_144hz": 22,
+      "avg_gpu_mhz": 357
+    }
+  },
+  {
+    "source": "eval-v2-v4-o3-bore-hz300.json",
+    "c_syscall_getpid_ns": 130.2,
+    "c_pagefault_4k_ns": 941.8,
+    "c_pipe_ipc_us": 52.32,
+    "c_futex_wake_us": 59.8,
+    "c_fork_exit_us": 484.1,
+    "memcpy_bw_mb_s": 8745.2,
+    "frame_120hz_2xload": {
+      "p50_us": 54.8,
+      "p95_us": 55.8,
+      "p99_us": 904.9,
+      "max_us": 4347.7,
+      "drops_gt1ms": 2,
+      "drops_gt2ms": 1
+    },
+    "build": "v4 HZ300",
+    "gpu_source": "gpu-v4-o3-bore-hz300.json",
+    "heavy_1920x1200": {
+      "fps": 160.7,
+      "low_1pct_fps": 137.7,
+      "p50_ms": 6.28,
+      "p95_ms": 6.89,
+      "p99_ms": 7.26,
+      "max_ms": 7.32,
+      "peak_gpu_mhz": 1400
+    },
+    "paced_120hz_loaded": {
+      "p50_ms": 3.83,
+      "p95_ms": 5.2,
+      "p99_ms": 5.3,
+      "max_ms": 5.39,
+      "missed_120hz": 0,
+      "missed_144hz": 0,
+      "avg_gpu_mhz": 688
+    }
+  },
+  {
+    "source": "eval-v2-v5-scx-bpfland.json",
+    "c_syscall_getpid_ns": 137.0,
+    "c_pagefault_4k_ns": 337.5,
+    "c_pipe_ipc_us": 6.79,
+    "c_futex_wake_us": 8.16,
+    "c_fork_exit_us": 157.1,
+    "memcpy_bw_mb_s": 11082.8,
+    "frame_120hz_2xload": {
+      "p50_us": 67.0,
+      "p95_us": 73.6,
+      "p99_us": 2175.2,
+      "max_us": 2993.5,
+      "drops_gt1ms": 3,
+      "drops_gt2ms": 3
+    },
+    "build": "v5 bpfland",
+    "gpu_source": "gpu-v5-scx-bpfland.json",
+    "heavy_1920x1200": {
+      "fps": 184.1,
+      "low_1pct_fps": 160.9,
+      "p50_ms": 5.36,
+      "p95_ms": 5.88,
+      "p99_ms": 6.21,
+      "max_ms": 6.21,
+      "peak_gpu_mhz": 1400
+    },
+    "paced_120hz_loaded": {
+      "p50_ms": 4.34,
+      "p95_ms": 5.5,
+      "p99_ms": 5.58,
+      "max_ms": 5.65,
+      "missed_120hz": 0,
+      "missed_144hz": 0,
+      "avg_gpu_mhz": 393
+    }
+  },
+  {
+    "source": "eval-v2-v6-ultra-gov2.json",
+    "c_syscall_getpid_ns": 116.1,
+    "c_pagefault_4k_ns": 181.3,
+    "c_pipe_ipc_us": 7.66,
+    "c_futex_wake_us": 8.95,
+    "c_fork_exit_us": 159.9,
+    "memcpy_bw_mb_s": 16963.7,
+    "frame_120hz_2xload": {
+      "p50_us": 61.4,
+      "p95_us": 86.7,
+      "p99_us": 1728.4,
+      "max_us": 3341.4,
+      "drops_gt1ms": 3,
+      "drops_gt2ms": 2
+    },
+    "build": "v6 gov2",
+    "gpu_source": "gpu-v6-ultra-gov2.json",
+    "heavy_1920x1200": {
+      "fps": 160.5,
+      "low_1pct_fps": 125.1,
+      "p50_ms": 6.12,
+      "p95_ms": 7.34,
+      "p99_ms": 7.99,
+      "max_ms": 8.02,
+      "peak_gpu_mhz": 1400
+    },
+    "paced_120hz_loaded": {
+      "p50_ms": 5.18,
+      "p95_ms": 5.52,
+      "p99_ms": 5.67,
+      "max_ms": 24.61,
+      "missed_120hz": 1,
+      "missed_144hz": 1,
+      "avg_gpu_mhz": 351
+    }
+  },
+  {
+    "source": "eval-v2-v7-apex.json",
+    "c_syscall_getpid_ns": 115.4,
+    "c_pagefault_4k_ns": 217.3,
+    "c_pipe_ipc_us": 8.76,
+    "c_futex_wake_us": 13.64,
+    "c_fork_exit_us": 206.9,
+    "memcpy_bw_mb_s": 17350.2,
+    "frame_120hz_2xload": {
+      "p50_us": 59.8,
+      "p95_us": 78.2,
+      "p99_us": 1689.1,
+      "max_us": 3319.0,
+      "drops_gt1ms": 3,
+      "drops_gt2ms": 2
+    },
+    "build": "v7",
+    "gpu_source": "gpu-v7-apex.json",
+    "heavy_1920x1200": {
+      "fps": 166.5,
+      "low_1pct_fps": 138.0,
+      "p50_ms": 5.92,
+      "p95_ms": 6.88,
+      "p99_ms": 7.25,
+      "max_ms": 7.87,
+      "peak_gpu_mhz": 1400
+    },
+    "paced_120hz_loaded": {
+      "p50_ms": 4.54,
+      "p95_ms": 5.63,
+      "p99_ms": 6.24,
+      "max_ms": 6.44,
+      "missed_120hz": 0,
+      "missed_144hz": 0,
+      "avg_gpu_mhz": 403
+    }
+  },
+  {
+    "source": "eval-v2-v8-godmode.json",
+    "c_syscall_getpid_ns": 113.3,
+    "c_pagefault_4k_ns": 214.8,
+    "c_pipe_ipc_us": 7.27,
+    "c_futex_wake_us": 8.28,
+    "c_fork_exit_us": 156.3,
+    "memcpy_bw_mb_s": 17309.9,
+    "frame_120hz_2xload": {
+      "p50_us": 56.9,
+      "p95_us": 84.6,
+      "p99_us": 3315.4,
+      "max_us": 3317.8,
+      "drops_gt1ms": 7,
+      "drops_gt2ms": 5
+    },
+    "build": "v8",
+    "gpu_source": "gpu-v8-godmode.json",
+    "heavy_1920x1200": {
+      "fps": 164.1,
+      "low_1pct_fps": 137.4,
+      "p50_ms": 6.04,
+      "p95_ms": 6.95,
+      "p99_ms": 7.28,
+      "max_ms": 7.47,
+      "peak_gpu_mhz": 1400
+    },
+    "paced_120hz_loaded": {
+      "p50_ms": 4.38,
+      "p95_ms": 5.71,
+      "p99_ms": 5.83,
+      "max_ms": 6.07,
+      "missed_120hz": 0,
+      "missed_144hz": 0,
+      "avg_gpu_mhz": 442
+    }
+  },
+  {
+    "source": "eval-v2-v8-2mthp-full.json",
+    "c_syscall_getpid_ns": 114.4,
+    "c_pagefault_4k_ns": 121.7,
+    "c_pipe_ipc_us": 6.9,
+    "c_futex_wake_us": 7.95,
+    "c_fork_exit_us": 147.2,
+    "memcpy_bw_mb_s": 17481.4,
+    "frame_120hz_2xload": {
+      "p50_us": 58.2,
+      "p95_us": 82.3,
+      "p99_us": 3289.4,
+      "max_us": 3338.6,
+      "drops_gt1ms": 3,
+      "drops_gt2ms": 3
+    },
+    "build": "v8 THP",
+    "gpu_source": "gpu-v8-2mthp-full.json",
+    "heavy_1920x1200": {
+      "fps": 155.8,
+      "low_1pct_fps": 128.1,
+      "p50_ms": 6.32,
+      "p95_ms": 7.27,
+      "p99_ms": 7.8,
+      "max_ms": 7.86,
+      "peak_gpu_mhz": 1400
+    },
+    "paced_120hz_loaded": {
+      "p50_ms": 4.93,
+      "p95_ms": 5.2,
+      "p99_ms": 5.48,
+      "max_ms": 5.8,
+      "missed_120hz": 0,
+      "missed_144hz": 0,
+      "avg_gpu_mhz": 367
+    }
+  },
+  {
+    "source": "eval-v2-v9-hypernova-bore.json",
+    "c_syscall_getpid_ns": 136.2,
+    "c_pagefault_4k_ns": 121.2,
+    "c_pipe_ipc_us": 23.37,
+    "c_futex_wake_us": 51.67,
+    "c_fork_exit_us": 534.8,
+    "memcpy_bw_mb_s": 17247.2,
+    "frame_120hz_2xload": {
+      "p50_us": 54.7,
+      "p95_us": 56.5,
+      "p99_us": 354.1,
+      "max_us": 3836.4,
+      "drops_gt1ms": 2,
+      "drops_gt2ms": 1
+    },
+    "build": "v9 BORE",
+    "gpu_source": "gpu-v9-hypernova-bore.json",
+    "heavy_1920x1200": {
+      "fps": 154.4,
+      "low_1pct_fps": 129.0,
+      "p50_ms": 6.39,
+      "p95_ms": 7.34,
+      "p99_ms": 7.75,
+      "max_ms": 8.79,
+      "peak_gpu_mhz": 1400
+    },
+    "paced_120hz_loaded": {
+      "p50_ms": 3.99,
+      "p95_ms": 6.05,
+      "p99_ms": 6.41,
+      "max_ms": 7.07,
+      "missed_120hz": 0,
+      "missed_144hz": 2,
+      "avg_gpu_mhz": 420
+    }
+  },
+  {
+    "source": "eval-v2-v9.1-hypernova-final.json",
+    "c_syscall_getpid_ns": 114.1,
+    "c_pagefault_4k_ns": 123.1,
+    "c_pipe_ipc_us": 6.88,
+    "c_futex_wake_us": 11.56,
+    "c_fork_exit_us": 150.2,
+    "memcpy_bw_mb_s": 17218.7,
+    "frame_120hz_2xload": {
+      "p50_us": 58.7,
+      "p95_us": 71.0,
+      "p99_us": 1734.0,
+      "max_us": 3298.3,
+      "drops_gt1ms": 4,
+      "drops_gt2ms": 1
+    },
+    "build": "v9.1",
+    "gpu_source": "gpu-v9.1-hypernova-final.json",
+    "heavy_1920x1200": {
+      "fps": 170.5,
+      "low_1pct_fps": 147.2,
+      "p50_ms": 5.85,
+      "p95_ms": 6.58,
+      "p99_ms": 6.79,
+      "max_ms": 7.0,
+      "peak_gpu_mhz": 1400
+    },
+    "paced_120hz_loaded": {
+      "p50_ms": 3.56,
+      "p95_ms": 5.61,
+      "p99_ms": 5.69,
+      "max_ms": 5.8,
+      "missed_120hz": 0,
+      "missed_144hz": 0,
+      "avg_gpu_mhz": 600
+    }
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "duration_s": 688.2,
+  "start_charge_uah": 2448000,
+  "end_charge_uah": 2652000,
+  "start_level": 24,
+  "end_level": 26,
+  "outcome": "excluded",
+  "start_connection": "before USB disconnection",
+  "end_connection": "after USB reconnection"
+}

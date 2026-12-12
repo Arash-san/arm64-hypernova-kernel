@@ -1,0 +1,6 @@
+bench/cross_os_bench
+*.o
+*.json.tmp
+.DS_Store
+bench/test_storage
+__pycache__/

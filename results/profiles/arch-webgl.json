@@ -1,0 +1,85 @@
+{
+  "label": "omarchy-arch",
+  "webgl": {
+    "renderer": "ANGLE (Mesa, Mali-G615 MC6 (Panfrost), OpenGL ES 3.1)",
+    "vendor": "Google Inc. (Mesa)",
+    "canvas": "1920x1200",
+    "runs": [
+      {
+        "run": 1,
+        "smooth_raf": {
+          "frames": 324,
+          "fps": 53.98,
+          "low_1pct_fps": 20.95,
+          "p50_ms": 17.4,
+          "p95_ms": 28.3,
+          "p99_ms": 33.5,
+          "max_ms": 85.9,
+          "missed_120hz": 286,
+          "missed_60hz": 126
+        },
+        "heavy_gpu": {
+          "frames": 132,
+          "fps": 23,
+          "low_1pct_fps": 10.4,
+          "p50_ms": 40.3,
+          "p95_ms": 80.7,
+          "p99_ms": 90.5,
+          "max_ms": 101.9,
+          "missed_120hz": 132,
+          "missed_60hz": 130
+        }
+      },
+      {
+        "run": 2,
+        "smooth_raf": {
+          "frames": 275,
+          "fps": 45.68,
+          "low_1pct_fps": 24.73,
+          "p50_ms": 22.2,
+          "p95_ms": 33.6,
+          "p99_ms": 37.9,
+          "max_ms": 43.2,
+          "missed_120hz": 271,
+          "missed_60hz": 168
+        },
+        "heavy_gpu": {
+          "frames": 115,
+          "fps": 19.95,
+          "low_1pct_fps": 11.15,
+          "p50_ms": 48.8,
+          "p95_ms": 82.7,
+          "p99_ms": 88.7,
+          "max_ms": 90.7,
+          "missed_120hz": 115,
+          "missed_60hz": 114
+        }
+      },
+      {
+        "run": 3,
+        "smooth_raf": {
+          "frames": 281,
+          "fps": 46.77,
+          "low_1pct_fps": 25.06,
+          "p50_ms": 20.5,
+          "p95_ms": 33.4,
+          "p99_ms": 38.1,
+          "max_ms": 41.2,
+          "missed_120hz": 274,
+          "missed_60hz": 153
+        },
+        "heavy_gpu": {
+          "frames": 119,
+          "fps": 20.56,
+          "low_1pct_fps": 10.01,
+          "p50_ms": 44,
+          "p95_ms": 84.5,
+          "p99_ms": 97.3,
+          "max_ms": 102.6,
+          "missed_120hz": 119,
+          "missed_60hz": 119
+        }
+      }
+    ]
+  }
+}

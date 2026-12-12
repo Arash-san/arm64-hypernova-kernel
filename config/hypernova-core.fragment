@@ -1,0 +1,31 @@
+# Hypernova v9.1 core selections, extracted from the TB373FU build.
+# Merge with a working board configuration and inspect the resolved output.
+# CONFIG_SCHED_BORE requires the BORE patch. Kconfig dependencies vary by tree.
+# No device-specific options or hardening reductions are requested here.
+
+# Clang and link-time optimization
+CONFIG_LTO_CLANG_FULL=y
+
+# Dynamic preemption and scheduler support
+CONFIG_PREEMPT=y
+CONFIG_PREEMPT_DYNAMIC=y
+CONFIG_HZ_300=y
+CONFIG_NO_HZ_IDLE=y
+CONFIG_SCHED_BORE=y
+CONFIG_BPF_SYSCALL=y
+CONFIG_BPF_JIT=y
+CONFIG_SCHED_CLASS_EXT=y
+CONFIG_DEBUG_INFO_BTF=y
+CONFIG_FTRACE=y
+CONFIG_FUNCTION_TRACER=y
+CONFIG_ENERGY_MODEL=y
+CONFIG_UCLAMP_TASK=y
+CONFIG_UCLAMP_TASK_GROUP=y
+
+# Memory management
+CONFIG_TRANSPARENT_HUGEPAGE=y
+CONFIG_TRANSPARENT_HUGEPAGE_ALWAYS=y
+CONFIG_TRANSPARENT_HUGEPAGE_SHMEM_HUGE_WITHIN_SIZE=y
+CONFIG_TRANSPARENT_HUGEPAGE_TMPFS_HUGE_WITHIN_SIZE=y
+CONFIG_LRU_GEN=y
+CONFIG_LRU_GEN_ENABLED=y

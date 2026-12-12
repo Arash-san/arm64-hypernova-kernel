@@ -1,0 +1,92 @@
+[
+  {
+    "source": "omarchy-bench-baseline-10.json",
+    "build": "baseline-10",
+    "syscall_getpid_ns": 256.1,
+    "pagefault_4k_ns": 1841.1,
+    "pipe_ipc_us": 52.82,
+    "fork_exit_us": 4484.2,
+    "frame_120hz_loaded": {
+      "p50_us": 58.5,
+      "p95_us": 1102.1,
+      "p99_us": 1945.4,
+      "max_us": 3791.9,
+      "dropped_frames_gt2ms": 2
+    }
+  },
+  {
+    "source": "omarchy-bench-step1-turbo.json",
+    "build": "step1-turbo",
+    "syscall_getpid_ns": 236.2,
+    "pagefault_4k_ns": 1381.6,
+    "pipe_ipc_us": 48.35,
+    "fork_exit_us": 3737.2,
+    "frame_120hz_loaded": {
+      "p50_us": 56.8,
+      "p95_us": 329.1,
+      "p99_us": 878.7,
+      "max_us": 1030.7,
+      "dropped_frames_gt2ms": 0
+    }
+  },
+  {
+    "source": "omarchy-bench-step2-bore-lto.json",
+    "build": "step2-bore-lto",
+    "syscall_getpid_ns": 260.9,
+    "pagefault_4k_ns": 1362.9,
+    "pipe_ipc_us": 41.34,
+    "fork_exit_us": 3696.6,
+    "frame_120hz_loaded": {
+      "p50_us": 55.9,
+      "p95_us": 58.0,
+      "p99_us": 109.3,
+      "max_us": 154.0,
+      "dropped_frames_gt2ms": 0
+    }
+  },
+  {
+    "source": "omarchy-bench-v2-fulllto-battery.json",
+    "build": "v2-fulllto-battery",
+    "syscall_getpid_ns": 249.3,
+    "pagefault_4k_ns": 1279.7,
+    "pipe_ipc_us": 20.63,
+    "fork_exit_us": 3651.1,
+    "frame_120hz_loaded": {
+      "p50_us": 60.7,
+      "p95_us": 507.5,
+      "p99_us": 1792.1,
+      "max_us": 2200.9,
+      "dropped_frames_gt2ms": 2
+    }
+  },
+  {
+    "source": "omarchy-bench-v2-settled.json",
+    "build": "v2-settled",
+    "syscall_getpid_ns": 244.5,
+    "pagefault_4k_ns": 1383.2,
+    "pipe_ipc_us": 12.11,
+    "fork_exit_us": 2683.3,
+    "frame_120hz_loaded": {
+      "p50_us": 57.2,
+      "p95_us": 68.7,
+      "p99_us": 266.5,
+      "max_us": 1044.9,
+      "dropped_frames_gt2ms": 0
+    }
+  },
+  {
+    "source": "omarchy-bench-v3-prjc-bmq.json",
+    "build": "v3-prjc-bmq",
+    "syscall_getpid_ns": 509.1,
+    "pagefault_4k_ns": 2321.7,
+    "pipe_ipc_us": 61.47,
+    "fork_exit_us": 5826.6,
+    "frame_120hz_loaded": {
+      "p50_us": 136.0,
+      "p95_us": 1975.5,
+      "p99_us": 3235.6,
+      "max_us": 6784.1,
+      "dropped_frames_gt2ms": 11
+    }
+  }
+]

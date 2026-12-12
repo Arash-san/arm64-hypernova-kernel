@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three Linux builds on one tablet · TB373FU</title>
+<style>
+*{box-sizing:border-box}body{background:#0a1120;color:#f5f7ff;font:17px/1.5 system-ui;margin:0;color-scheme:dark}
+main{width:min(100% - 36px,950px);margin:6vw auto}small{font:600 14px monospace;letter-spacing:.1em;color:#54f3c1}
+h1{font-size:clamp(32px,5vw,56px);line-height:1.1;letter-spacing:-.04em;margin:.5em 0}
+p,label{color:#bfccde}p{max-width:75ch}form{display:flex;flex-wrap:wrap;gap:14px;margin:30px 0}
+label{flex:1;font-size:14px}select{display:block;width:100%;min-width:140px;padding:10px;background:#182337;color:white;border:1px solid #53667e;border-radius:6px;font:16px system-ui;margin-top:6px}
+h2{font-size:24px;margin-bottom:0}section{border-top:1px solid #39465b}
+article{padding:12px 0;font-variant-numeric:tabular-nums}header{display:flex;justify-content:space-between;gap:8px}
+strong{color:var(--ink);text-align:right}aside{font-size:14px;color:#bdc8de;margin-top:6px}
+.track{background:#1c2b40;height:15px;margin-top:7px;border-radius:3px}.bar{height:100%;background:var(--ink);border-radius:3px}
+</style>
+<main>
+<small>/// &nbsp;LENOVO IDEA TAB PRO &nbsp; / &nbsp; TB373FU</small>
+<h1>Three Linux builds on one tablet</h1><p>Hypernova had the best median on 18 of 22 reported metrics. Arch and Debian profiles use selected settings on the Lenovo kernel. Each build ran three times on one boot. Adaptive refresh, temperature and battery state varied. Heavy WebGL counts timed draws with readback.</p>
+<form>
+<label>Group<select id="group"></select></label>
+<label>Metric<select id="metric"></select></label>
+<label id="which">Statistic<select id="stat"><option>Median</option><option>Run 1</option><option>Run 2</option><option>Run 3</option></select></label>
+</form>
+<section aria-live="polite"><h2 id="heading"></h2><p id="direction"></p><div id="rows"></div></section>
+<noscript>Open the included Markdown tables to read these results without JavaScript.</noscript>
+</main>
+<script>
+const groups = {"Timer": [["Wake delay · p50", "µs", "↓", ["Arch profile", "Debian profile", "Hypernova"], [[260.84, 335.97, 335.46], [273.15, 240.17, 333.9], [232.46, 90.93, 72.65]]], ["Wake delay · p95", "µs", "↓", ["Arch profile", "Debian profile", "Hypernova"], [[615.65, 568.67, 660.11], [599.06, 629.44, 645.37], [468.11, 554.19, 263.24]]], ["Wake delay · p99", "µs", "↓", ["Arch profile", "Debian profile", "Hypernova"], [[1271.74, 878.79, 786.37], [823.28, 913.63, 796.97], [595.73, 626.13, 656.84]]], ["Wake delay · maximum", "µs", "↓", ["Arch profile", "Debian profile", "Hypernova"], [[2173.17, 1425.28, 857.47], [1489.66, 3406.14, 876.19], [765.38, 740.44, 787.03]]], ["Wake-ups over 1 ms late", "per 240", "↓", ["Arch profile", "Debian profile", "Hypernova"], [[5, 2, 0], [1, 2, 0], [0, 0, 0]]]], "CPU and memory": [["getpid", "ns", "↓", ["Arch profile", "Debian profile", "Hypernova"], [[214.72, 288.64, 294.19], [197.32, 290.79, 208.23], [114.02, 113.11, 153.05]]], ["First touch · default", "ns/4 KiB", "↓", ["Arch profile", "Debian profile", "Hypernova"], [[732.42, 704.74, 658.76], [282.62, 174.4, 114.48], [113.05, 114.29, 213.91]]], ["First touch · NOHUGEPAGE", "ns/4 KiB", "↓", ["Arch profile", "Debian profile", "Hypernova"], [[666.44, 694.28, 657.96], [847.55, 780.63, 801.4], [779.32, 720.81, 714.41]]], ["Pipe round trip", "µs", "↓", ["Arch profile", "Debian profile", "Hypernova"], [[11.35, 58.57, 65.64], [34.31, 46.89, 41.56], [7.66, 9.92, 10.64]]], ["Futex round trip", "µs", "↓", ["Arch profile", "Debian profile", "Hypernova"], [[6.76, 65.85, 42.28], [28.38, 46.12, 47.23], [7.48, 12.03, 12.9]]], ["Fork, exit and wait", "µs", "↓", ["Arch profile", "Debian profile", "Hypernova"], [[259.64, 1635.23, 1079.4], [1118.89, 1891.96, 1362.89], [107.42, 264.5, 460.7]]], ["Memory copy", "MiB/s", "↑", ["Arch profile", "Debian profile", "Hypernova"], [[17180.94, 15911.49, 16529.64], [11391.29, 12845.05, 12323.13], [17349.82, 17623.66, 17211.33]]]], "Storage": [["Sequential read", "MiB/s", "↑", ["Arch profile", "Debian profile", "Hypernova"], [[684.66, 692.52, 752.42], [1154.55, 1388.75, 1595.98], [1459.1, 1794.92, 1515.6]]], ["Sequential write", "MiB/s", "↑", ["Arch profile", "Debian profile", "Hypernova"], [[1196.03, 1039.04, 1124.18], [1519.94, 1653.33, 1640.48], [1447.32, 1621.96, 1719.74]]], ["4 KiB read · 1 thread", "IOPS", "↑", ["Arch profile", "Debian profile", "Hypernova"], [[13751.8, 14137.0, 13306.2], [11875.1, 14554.7, 15109.2], [13114.9, 14502.6, 15421.9]]], ["4 KiB read · 8 threads", "IOPS", "↑", ["Arch profile", "Debian profile", "Hypernova"], [[94328.9, 99263.2, 95923.4], [101074.1, 99045.7, 103034.7], [96031.1, 93884.4, 89115.3]]], ["4 KiB sync write · 1 thread", "IOPS", "↑", ["Arch profile", "Debian profile", "Hypernova"], [[1332.2, 1232.5, 1260.7], [1365.8, 1233.8, 1234.6], [1332.6, 1282.2, 1312.8]]], ["4 KiB sync write · 8 threads", "IOPS", "↑", ["Arch profile", "Debian profile", "Hypernova"], [[6235.7, 5594.0, 5819.8], [6307.8, 5519.4, 5810.5], [6207.8, 6388.5, 5701.5]]]], "WebGL": [["Light animation", "fps", "↑", ["Arch profile", "Debian profile", "Hypernova"], [[53.98, 45.68, 46.77], [20.45, 20.38, 20.35], [108.04, 81.84, 92.64]]], ["Light frame interval · p99", "ms", "↓", ["Arch profile", "Debian profile", "Hypernova"], [[33.5, 37.9, 38.1], [63.9, 63.5, 65.2], [18.2, 18.4, 18.6]]], ["Four-pass draw + readback", "draws/s", "↑", ["Arch profile", "Debian profile", "Hypernova"], [[23, 19.95, 20.56], [23.9, 24.29, 22.82], [34.63, 32.02, 31.39]]], ["Draw + readback · p99", "ms", "↓", ["Arch profile", "Debian profile", "Hypernova"], [[90.5, 88.7, 97.3], [94.7, 92.2, 96.5], [45.2, 55.3, 52.8]]]]};
+const byId = id => document.getElementById(id);
+const group = byId('group'), metric = byId('metric'), stat = byId('stat');
+const fmt = value => value.toLocaleString('en-US',{maximumFractionDigits:2});
+function draw(){
+  const [title,unit,dir,names,runs] = groups[group.value][metric.selectedIndex];
+  const single = runs[0].length === 1;
+  byId('which').hidden = single;
+  byId('heading').textContent = title + ' · ' + unit;
+  byId('direction').textContent = (dir==='↑'?'Higher':'Lower')+' is better. Scale from 0 to '+fmt(Math.max(...runs.flat()))+' '+unit+'.';
+  const rows = byId('rows');
+  rows.replaceChildren();
+  const max = Math.max(...runs.flat()) || 1;
+  names.forEach((name,i)=>{
+    const values = runs[i], value = single ? values[0] : stat.selectedIndex ? values[stat.selectedIndex-1] : [...values].sort((a,b)=>a-b)[1];
+    const row = document.createElement('article');
+    row.style.setProperty('--ink',single?'#c2a4ff':({'Arch profile':'#98b7ff','Debian profile':'#c2a4ff','Linux v0':'#98b7ff','Android 16':'#ffbd70','Hypernova':'#54f3c1'})[name]);
+    row.innerHTML='<header><span></span><strong></strong></header><div class="track"><div class="bar"></div></div><aside></aside>';
+    row.querySelector('span').textContent=name;
+    row.querySelector('strong').textContent=fmt(value)+' '+unit;
+    row.querySelector('.bar').style.width=(100*value/max)+'%';
+    if(!single) row.querySelector('aside').textContent=values.map((v,j)=>'R'+(j+1)+' '+fmt(v)).join('   ·   ');
+    rows.append(row);
+  });
+}
+function populate(){
+  metric.replaceChildren(...groups[group.value].map(([name])=>new Option(name)));
+  metric.selectedIndex = group.value==='Timer' ? 2 : 0;
+  draw();
+}
+group.append(...Object.keys(groups).map(name=>new Option(name)));
+group.onchange=populate;
+metric.onchange=stat.onchange=draw;
+populate();
+</script>
+</html>
